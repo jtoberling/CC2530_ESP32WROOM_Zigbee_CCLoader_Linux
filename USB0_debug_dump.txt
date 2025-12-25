@@ -1,0 +1,125 @@
+entry 0x400805b4                                                                              
+[     4][D][esp32-hal-cpu.c:316] setCpuFrequencyMhz(): PLL: 480 / 2 = 240 Mhz, APB: 80000000 Hz
+=========== Before Setup Start ===========
+Chip Info:
+------------------------------------------
+  Model             : ESP32
+  Package           : D0WD-Q5
+  Revision          : 3.01
+  Cores             : 2
+  CPU Frequency     : 240 MHz
+  XTAL Frequency    : 40 MHz
+  Features Bitfield : 0x00000032
+  Embedded Flash    : No
+  Embedded PSRAM    : No
+  2.4GHz WiFi       : Yes
+  Classic BT        : Yes
+  BT Low Energy     : Yes
+  IEEE 802.15.4     : No
+------------------------------------------
+INTERNAL Memory Info:
+------------------------------------------
+  Total Size        :   379088 B ( 370.2 KB)
+  Free Bytes        :   338232 B ( 330.3 KB)
+  Allocated Bytes   :    33668 B (  32.9 KB)
+  Minimum Free Bytes:   332452 B ( 324.7 KB)
+  Largest Free Block:   110580 B ( 108.0 KB)
+------------------------------------------
+Flash Info:
+------------------------------------------
+  Chip Size         :  4194304 B (4 MB)
+  Block Size        :    65536 B (  64.0 KB)
+  Sector Size       :     4096 B (   4.0 KB)
+  Page Size         :      256 B (   0.2 KB)
+  Bus Speed         : 80 MHz
+  Flash Frequency   : 80 MHz (source: 80 MHz, divider: 1)
+  Bus Mode          : QIO
+------------------------------------------
+Partitions Info:
+------------------------------------------
+                nvs : addr: 0x00009000, size:    20.0 KB, type: DATA, subtype: NVS
+            otadata : addr: 0x0000E000, size:     8.0 KB, type: DATA, subtype: OTA
+               app0 : addr: 0x00010000, size:  1280.0 KB, type:  APP, subtype: OTA_0
+               app1 : addr: 0x00150000, size:  1280.0 KB, type:  APP, subtype: OTA_1
+             spiffs : addr: 0x00290000, size:  1408.0 KB, type: DATA, subtype: SPIFFS
+           coredump : addr: 0x003F0000, size:    64.0 KB, type: DATA, subtype: COREDUMP
+------------------------------------------
+Software Info:
+------------------------------------------
+  Compile Date/Time : Dec 25 2025 20:34:25
+  Compile Host OS   : linux
+  ESP-IDF Version   : v5.5.1-931-g9bb7aa84fe
+  Arduino Version   : 3.3.5
+------------------------------------------
+Board Info:
+------------------------------------------
+  Arduino Board     : ESP32_DEV
+  Arduino Variant   : esp32
+  Arduino FQBN      : esp32:esp32:esp32:UploadSpeed=921600,CPUFreq=240,FlashFreq=40,FlashMode=qio,FlashSize=4M,PartitionScheme=default,DebugLevel=verbose,PSt
+============ Before Setup End ============
+[   521][V][esp32-hal-periman.c:251] perimanClearBusDeinit(): Deinit function for type UART_RX (2) cleared
+[   530][V][esp32-hal-periman.c:251] perimanClearBusDeinit(): Deinit function for type UART_TX (3) cleared
+[   542][V][esp32-hal-periman.c:251] perimanClearBusDeinit(): Deinit function for type UART_CTS (4) cleared
+[   553][V][esp32-hal-periman.c:251] perimanClearBusDeinit(): Deinit function for type UART_RTS (5) cleared
+[   565][V][esp32-hal-periman.c:160] perimanSetPinBus(): Pin 3 successfully set to type UART_RX (2) with bus 0x3ffbdb6c
+[   578][V][esp32-hal-periman.c:235] perimanSetBusDeinit(): Deinit function for type UART_RX (2) successfully set to 0x400d4160
+[   591][V][esp32-hal-periman.c:160] perimanSetPinBus(): Pin 1 successfully set to type UART_TX (3) with bus 0x3ffbdb6c
+[   604][V][esp32-hal-periman.c:235] perimanSetBusDeinit(): Deinit function for type UART_TX (3) successfully set to 0x400d4088
+[   617][V][esp32-hal-periman.c:235] perimanSetBusDeinit(): Deinit function for type GPIO (1) successfully set to 0x400ef9e8
+[   631][V][esp32-hal-periman.c:160] perimanSetPinBus(): Pin 12 successfully set to type GPIO (1) with bus 0xd
+[   642][V][esp32-hal-periman.c:235] perimanSetBusDeinit(): Deinit function for type GPIO (1) successfully set to 0x400ef9e8
+[   656][V][esp32-hal-periman.c:160] perimanSetPinBus(): Pin 13 successfully set to type GPIO (1) with bus 0xe
+[   668][V][esp32-hal-periman.c:235] perimanSetBusDeinit(): Deinit function for type GPIO (1) successfully set to 0x400ef9e8
+[   681][V][esp32-hal-periman.c:160] perimanSetPinBus(): Pin 14 successfully set to type GPIO (1) with bus 0xf
+[   693][V][esp32-hal-uart.c:782] uartBegin(): UART2 baud(115200) Mode(800001c) rxPin(16) txPin(17)
+[   704][V][esp32-hal-uart.c:880] uartBegin(): UART2 not installed. Starting installation
+[   714][V][esp32-hal-uart.c:890] uartBegin(): UART2 RX FIFO full threshold set to 120 (value requested: 120 || FIFO Max = 128)
+[   727][V][esp32-hal-uart.c:920] uartBegin(): Setting UART2 to use REF_TICK clock
+[   737][V][esp32-hal-uart.c:955] uartBegin(): UART2: RX and TX signals are set not inverted.
+[   747][V][esp32-hal-periman.c:251] perimanClearBusDeinit(): Deinit function for type UART_RX (2) cleared
+[   759][V][esp32-hal-periman.c:251] perimanClearBusDeinit(): Deinit function for type UART_TX (3) cleared
+[   770][V][esp32-hal-periman.c:251] perimanClearBusDeinit(): Deinit function for type UART_CTS (4) cleared
+[   782][V][esp32-hal-periman.c:251] perimanClearBusDeinit(): Deinit function for type UART_RTS (5) cleared
+[   794][V][esp32-hal-periman.c:160] perimanSetPinBus(): Pin 16 successfully set to type UART_RX (2) with bus 0x3ffbdbb4
+[   807][V][esp32-hal-periman.c:235] perimanSetBusDeinit(): Deinit function for type UART_RX (2) successfully set to 0x400d4160
+[   820][V][esp32-hal-periman.c:160] perimanSetPinBus(): Pin 17 successfully set to type UART_TX (3) with bus 0x3ffbdbb4
+[   833][V][esp32-hal-periman.c:235] perimanSetBusDeinit(): Deinit function for type UART_TX (3) successfully set to 0x400d4088
+[   846][V][esp32-hal-periman.c:235] perimanSetBusDeinit(): Deinit function for type UART_RX (2) successfully set to 0x400d4160
+[   860][V][esp32-hal-periman.c:235] perimanSetBusDeinit(): Deinit function for type UART_TX (3) successfully set to 0x400d4088
+[   873][V][esp32-hal-uart.c:983] uartBegin(): UART2 initialization done.
+[   882][V][esp32-hal-uart.c:1034] uartSetRxFIFOFull(): UART2 RX FIFO Full value set to 120 from a requested value of 120
+[   895][V][esp32-hal-uart.c:782] uartBegin(): UART0 baud(115200) Mode(800001c) rxPin(3) txPin(1)
+[   905][V][esp32-hal-uart.c:880] uartBegin(): UART0 not installed. Starting installation
+[   916][V][esp32-hal-uart.c:890] uartBegin(): UART0 RX FIFO full threshold set to 120 (value requested: 120 || FIFO Max = 128)
+[   929][V][esp32-hal-uart.c:920] uartBegin(): Setting UART0 to use REF_TICK clock
+[   939][V][esp32-hal-uart.c:955] uartBegin(): UART0: RX and TX signals are set not inverted.
+[   956][V][esp32-hal-periman.c:251] perimanClearBusDeinit(): Deinit function for type UART_RX (2) cleared
+[   965][V][esp32-hal-periman.c:251] perimanClearBusDeinit(): Deinit function for type UART_TX (3) cleared
+[   974][V][esp32-hal-periman.c:251] perimanClearBusDeinit(): Deinit function for type UART_CTS (4) cleared
+[   984][V][esp32-hal-periman.c:251] perimanClearBusDeinit(): Deinit function for type UART_RTS (5) cleared
+[   993][V][esp32-hal-periman.c:235] perimanSetBusDeinit(): Deinit function for type UART_RX (2) successfully set to 0x400d4160
+[  1005][V][esp32-hal-periman.c:235] perimanSetBusDeinit(): Deinit function for type UART_TX (3) successfully set to 0x400d4088
+[  1016][V][esp32-hal-uart.c:983] uartBegin(): UART0 initialization done.
+[  1022][V][esp32-hal-uart.c:1034] uartSetRxFIFOFull(): UART0 RX FIFO Full value set to 120 from a requested value of 120
+ESP32 CC2530 Ready
+=========== After Setup Start ============
+INTERNAL Memory Info:
+------------------------------------------
+  Total Size        :   379088 B ( 370.2 KB)
+  Free Bytes        :   333368 B ( 325.6 KB)
+  Allocated Bytes   :    37988 B (  37.1 KB)
+  Minimum Free Bytes:   327440 B ( 319.8 KB)
+  Largest Free Block:   110580 B ( 108.0 KB)
+------------------------------------------
+GPIO Info:
+------------------------------------------
+  GPIO : BUS_TYPE[bus/unit][chan]
+  --------------------------------------  
+     1 : UART_TX[0]
+     3 : UART_RX[0]
+    12 : GPIO
+    13 : GPIO
+    14 : GPIO
+    16 : UART_RX[2]
+    17 : UART_TX[2]
+============ After Setup End =============
