@@ -1,0 +1,100 @@
+graph LR
+  linkStyle default interpolate linear
+  
+  classDef cc fill:#e6f0ff,stroke:#1a4f8c,stroke-width:2
+  classDef esp fill:#f4e7ff,stroke:#6b3b9f,stroke-width:2
+  classDef espDebug fill:#faedff,stroke:#a362c7,stroke-width:1.5,stroke-dasharray:3 3
+  classDef espSerial fill:#f2e8ff,stroke:#9e6cc1,stroke-width:1.5
+  classDef cp fill:#e6f6e6,stroke:#2f8f38,stroke-width:2
+  classDef rails fill:#ffeebf,stroke:#c47d1d,stroke-width:2,stroke-dasharray:5 5
+  classDef module_bg fill:#fff9f4,stroke:#c47d1d,stroke-width:1
+  subgraph CC2530 [CC2530 MCU]
+    subgraph CC_Power [Power & Config]
+      CC2530_MCU_VCC["VCC (3.3V)"]
+      CC2530_MCU_GND["GND"]
+      CC_CTS["P0.4 CTS (Tie to GND)"]
+    end
+    subgraph CC_Debug [Programming Pins]
+      CC_DC["P2.2 DC (from ESP G13)"]
+      CC_DD["P2.1 DD (from/to ESP G27)"]
+      CC_RST["RESET (from ESP G14)"]
+    end
+    subgraph CC_UART [ZNP UART Interface]
+      CC_TX["P1.6 TX (to ESP G33)"]
+      CC_RX["P1.7 RX (from ESP G32)"]
+    end
+  end
+
+  style CC_Power fill:#d9e9ff,stroke:#1a4f8c
+  style CC_Debug fill:#dfe8ff,stroke:#315a9c
+  style CC_UART fill:#d9e8ff,stroke:#1a4f8c
+
+  subgraph ESP32 [ESP32-WROOM]
+    subgraph ESP_Power [Power]
+      ESP32_VCC["3.3V Power"]
+      ESP32_GND["GND"]
+    end
+    subgraph ESP_Debug [CCLoader Flasher]
+      ESP32_G13["GPIO13 (to CC DC P2.2)"]
+      ESP32_G27["GPIO27 (to CC DD P2.1)"]
+      ESP32_G14["GPIO14 (to CC RST)"]
+    end
+    subgraph ESP_CC_Serial [ZNP Bridge Side]
+      ESP32_G33["GPIO33 RX (from CC TX P1.6)"]
+      ESP32_G32["GPIO32 TX (to CC RX P1.7)"]
+    end
+    subgraph ESP_PC_Serial [PC Bridge Side]
+      ESP32_G16["GPIO16 RX2 (from CP TX)"]
+      ESP32_G17["GPIO17 TX2 (to CP RX)"]
+    end
+  end
+
+  style ESP_Power fill:#fdf2ff,stroke:#8a41a6
+  style ESP_Debug fill:#ffeafb,stroke:#a262c2
+  style ESP_CC_Serial fill:#f7e9ff,stroke:#8f5ec0
+  style ESP_PC_Serial fill:#f2e9ff,stroke:#8759b8
+
+  subgraph CP2102 [CP2102 USB Bridge]
+    subgraph CP_Power [Power]
+      CP2102_VCC_OUT["3.3V OUT"]
+      CP2102_GND_PIN["GND"]
+    end
+    subgraph CP_Serial [Host Serial]
+      CP2102_TX["TX (to ESP G16)"]
+      CP2102_RX["RX (from ESP G17)"]
+    end
+  end
+
+  style CP_Power fill:#e6f6e6,stroke:#1f7a2b
+  style CP_Serial fill:#e9f6e9,stroke:#269c45
+
+  class CC2530_MCU_VCC,CC2530_MCU_GND,CC_CTS,CC_DC,CC_DD,CC_RST,CC_TX,CC_RX cc
+  class ESP32_VCC,ESP32_GND,ESP32_G13,ESP32_G27,ESP32_G14,ESP32_G33,ESP32_G32,ESP32_G16,ESP32_G17 esp
+  class CP2102_VCC_OUT,CP2102_GND_PIN,CP2102_TX,CP2102_RX cp
+  class VDD_Rail,GND_Rail rails
+  %% Power Railing
+  VDD_Rail["3.3V VCC"] --> CC2530_MCU_VCC
+  VDD_Rail --> ESP32_VCC
+  VDD_Rail --> CP2102_VCC_OUT
+  
+  GND_Rail["Common GND"] --> CC2530_MCU_GND
+  GND_Rail --> ESP32_GND
+  GND_Rail --> CP2102_GND_PIN
+  GND_Rail --> CC_CTS
+
+  %% Wiring Connections
+  ESP32_G13 --- CC_DC
+  ESP32_G27 --- CC_DD
+  ESP32_G14 --- CC_RST
+  CC_TX --- ESP32_G33
+  ESP32_G32 --- CC_RX
+  CP2102_TX --- ESP32_G16
+  ESP32_G17 --- CP2102_RX
+
+  linkStyle 0 stroke:#d90000,stroke-width:4
+  linkStyle 1 stroke:#d90000,stroke-width:4
+  linkStyle 2 stroke:#d90000,stroke-width:4
+  linkStyle 3 stroke:#000,stroke-width:4
+  linkStyle 4 stroke:#000,stroke-width:4
+  linkStyle 5 stroke:#000,stroke-width:4
+  linkStyle 6 stroke:#000,stroke-width:4
